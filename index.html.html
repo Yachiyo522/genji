@@ -1,0 +1,717 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>源氏香帖 ― 香図と五十四帖</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@400;500;600;700&family=Noto+Serif+JP:wght@400;500;600&family=EB+Garamond:ital@0;1&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper:#F5EFE2;
+    --paper-deep:#EDE4CF;
+    --ink:#2A2420;
+    --ink-soft:#5A5048;
+    --kurenai:#8F3A34;
+    --fuji:#665277;
+    --yamabuki:#B5822A;
+    --moss:#5C6B4C;
+    --line:#C9BEA6;
+    --rule: rgba(42,36,32,0.16);
+  }
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;}
+  body{
+    background:
+      radial-gradient(ellipse at 15% 8%, rgba(143,58,52,0.04), transparent 40%),
+      radial-gradient(ellipse at 85% 92%, rgba(102,82,119,0.05), transparent 45%),
+      var(--paper);
+    color:var(--ink);
+    font-family:'Noto Serif JP', serif;
+    min-height:100vh;
+  }
+  /* 平安朝・道長取り文様（重なり合う波状の帯）を背景に敷く */
+  body::after{
+    content:"";
+    position:fixed; inset:0; pointer-events:none; z-index:0;
+    background-image:url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI5MDAiIGhlaWdodD0iNjIwIiB2aWV3Qm94PSIwIDAgOTAwIDYyMCI+CjxwYXRoIGQ9Ik0gMCwzMCBDIDIyNS4wLC0xNiAyMjUuMCwtMTYgNDUwLjAsMzAgQyA2NzUuMCw3NiA2NzUuMCw3NiA5MDAsMzAgTCA5MDAsMTIwIEMgNjc1LjAsMTY2IDY3NS4wLDE2NiA0NTAuMCwxMjAgQyAyMjUuMCw3NCAyMjUuMCw3NCAwLDEyMCBaIiBmaWxsPSIjQjU4MjJBIiBmaWxsLW9wYWNpdHk9IjAuMTYiLz4KPHBhdGggZD0iTSAwLDMwIEMgMjI1LjAsLTE2IDIyNS4wLC0xNiA0NTAuMCwzMCBDIDY3NS4wLDc2IDY3NS4wLDc2IDkwMCwzMCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjQjU4MjJBIiBzdHJva2Utb3BhY2l0eT0iMC4yNTYiIHN0cm9rZS13aWR0aD0iMS42Ii8+CjxwYXRoIGQ9Ik0gMCwxMjAgQyAyMjUuMCw3NCAyMjUuMCw3NCA0NTAuMCwxMjAgQyA2NzUuMCwxNjYgNjc1LjAsMTY2IDkwMCwxMjAiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI0I1ODIyQSIgc3Ryb2tlLW9wYWNpdHk9IjAuMTc2MDAwMDAwMDAwMDAwMDIiIHN0cm9rZS13aWR0aD0iMSIvPgo8cGF0aCBkPSJNIDAsMTcwIEMgMjI1LjAsMTE4IDIyNS4wLDExOCA0NTAuMCwxNzAgQyA2NzUuMCwyMjIgNjc1LjAsMjIyIDkwMCwxNzAgTCA5MDAsMjQ4IEMgNjc1LjAsMzAwIDY3NS4wLDMwMCA0NTAuMCwyNDggQyAyMjUuMCwxOTYgMjI1LjAsMTk2IDAsMjQ4IFoiIGZpbGw9IiM4RjNBMzQiIGZpbGwtb3BhY2l0eT0iMC4xMyIvPgo8cGF0aCBkPSJNIDAsMTcwIEMgMjI1LjAsMTE4IDIyNS4wLDExOCA0NTAuMCwxNzAgQyA2NzUuMCwyMjIgNjc1LjAsMjIyIDkwMCwxNzAiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzhGM0EzNCIgc3Ryb2tlLW9wYWNpdHk9IjAuMjA4MDAwMDAwMDAwMDAwMDIiIHN0cm9rZS13aWR0aD0iMS42Ii8+CjxwYXRoIGQ9Ik0gMCwyNDggQyAyMjUuMCwxOTYgMjI1LjAsMTk2IDQ1MC4wLDI0OCBDIDY3NS4wLDMwMCA2NzUuMCwzMDAgOTAwLDI0OCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjOEYzQTM0IiBzdHJva2Utb3BhY2l0eT0iMC4xNDMwMDAwMDAwMDAwMDAwMiIgc3Ryb2tlLXdpZHRoPSIxIi8+CjxwYXRoIGQ9Ik0gMCwzMDAgQyAyMjUuMCwyNjAgMjI1LjAsMjYwIDQ1MC4wLDMwMCBDIDY3NS4wLDM0MCA2NzUuMCwzNDAgOTAwLDMwMCBMIDkwMCwzOTYgQyA2NzUuMCw0MzYgNjc1LjAsNDM2IDQ1MC4wLDM5NiBDIDIyNS4wLDM1NiAyMjUuMCwzNTYgMCwzOTYgWiIgZmlsbD0iIzY2NTI3NyIgZmlsbC1vcGFjaXR5PSIwLjEzIi8+CjxwYXRoIGQ9Ik0gMCwzMDAgQyAyMjUuMCwyNjAgMjI1LjAsMjYwIDQ1MC4wLDMwMCBDIDY3NS4wLDM0MCA2NzUuMCwzNDAgOTAwLDMwMCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjNjY1Mjc3IiBzdHJva2Utb3BhY2l0eT0iMC4yMDgwMDAwMDAwMDAwMDAwMiIgc3Ryb2tlLXdpZHRoPSIxLjYiLz4KPHBhdGggZD0iTSAwLDM5NiBDIDIyNS4wLDM1NiAyMjUuMCwzNTYgNDUwLjAsMzk2IEMgNjc1LjAsNDM2IDY3NS4wLDQzNiA5MDAsMzk2IiBmaWxsPSJub25lIiBzdHJva2U9IiM2NjUyNzciIHN0cm9rZS1vcGFjaXR5PSIwLjE0MzAwMDAwMDAwMDAwMDAyIiBzdHJva2Utd2lkdGg9IjEiLz4KPHBhdGggZD0iTSAwLDQ1MCBDIDIyNS4wLDQwMiAyMjUuMCw0MDIgNDUwLjAsNDUwIEMgNjc1LjAsNDk4IDY3NS4wLDQ5OCA5MDAsNDUwIEwgOTAwLDUyMiBDIDY3NS4wLDU3MCA2NzUuMCw1NzAgNDUwLjAsNTIyIEMgMjI1LjAsNDc0IDIyNS4wLDQ3NCAwLDUyMiBaIiBmaWxsPSIjNUM2QjRDIiBmaWxsLW9wYWNpdHk9IjAuMSIvPgo8cGF0aCBkPSJNIDAsNDUwIEMgMjI1LjAsNDAyIDIyNS4wLDQwMiA0NTAuMCw0NTAgQyA2NzUuMCw0OTggNjc1LjAsNDk4IDkwMCw0NTAiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzVDNkI0QyIgc3Ryb2tlLW9wYWNpdHk9IjAuMTYwMDAwMDAwMDAwMDAwMDMiIHN0cm9rZS13aWR0aD0iMS42Ii8+CjxwYXRoIGQ9Ik0gMCw1MjIgQyAyMjUuMCw0NzQgMjI1LjAsNDc0IDQ1MC4wLDUyMiBDIDY3NS4wLDU3MCA2NzUuMCw1NzAgOTAwLDUyMiIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjNUM2QjRDIiBzdHJva2Utb3BhY2l0eT0iMC4xMTAwMDAwMDAwMDAwMDAwMSIgc3Ryb2tlLXdpZHRoPSIxIi8+Cjwvc3ZnPg==");
+    background-repeat:repeat;
+    background-size:900px 620px;
+    background-position:-80px -60px;
+    opacity:0.9;
+  }
+  /* subtle washi grain, layered above the michinaga-dori bands */
+  body::before{
+    content:"";
+    position:fixed; inset:0; pointer-events:none; z-index:0;
+    background-image:
+      repeating-linear-gradient(0deg, rgba(42,36,32,0.015) 0px, transparent 1px, transparent 2px),
+      repeating-linear-gradient(90deg, rgba(42,36,32,0.012) 0px, transparent 1px, transparent 3px);
+    opacity:0.6;
+  }
+
+  .wrap{position:relative; z-index:1; max-width:1280px; margin:0 auto; padding:28px 20px 80px;}
+
+  header.top{
+    display:flex; align-items:baseline; justify-content:space-between; gap:16px;
+    border-bottom:1px solid var(--rule); padding-bottom:16px; margin-bottom:22px;
+    flex-wrap:wrap;
+  }
+  header.top .title-block{display:flex; align-items:baseline; gap:14px; flex-wrap:wrap;}
+  h1{
+    font-family:'Shippori Mincho', serif; font-weight:700; letter-spacing:.08em;
+    font-size:clamp(24px,3.4vw,34px); margin:0; color:var(--ink);
+  }
+  header.top .sub{
+    font-family:'EB Garamond', serif; font-style:italic; color:var(--ink-soft); font-size:14px; letter-spacing:.03em;
+  }
+  header.top p.desc{
+    margin:0; color:var(--ink-soft); font-size:13px; max-width:360px; line-height:1.7;
+  }
+  .rel-toggle{
+    border:1px solid var(--fuji); background:rgba(102,82,119,0.07); color:var(--fuji);
+    font-family:'Noto Serif JP',serif; font-size:12.5px; padding:9px 16px; cursor:pointer;
+    letter-spacing:.03em; white-space:nowrap; transition:background .15s, color .15s;
+  }
+  .rel-toggle:hover{background:var(--fuji); color:#fff;}
+
+  /* ---- relation-mon (人間関係になぞらえた源氏香図) ---- */
+  .relation-panel{
+    max-width:760px;
+  }
+  .relation-intro{
+    font-size:13.5px; color:var(--ink-soft); line-height:1.9; margin-bottom:18px;
+    border-left:2px solid var(--yamabuki); padding:8px 14px; background:rgba(181,130,42,0.06);
+  }
+  .relation-card{
+    border:1px solid var(--rule); padding:16px 18px 18px; margin-bottom:16px;
+    background:rgba(255,255,255,0.35);
+  }
+  .relation-card h3{
+    font-family:'Shippori Mincho',serif; font-size:16px; margin:0 0 4px; color:var(--ink); font-weight:600;
+  }
+  .relation-card .rnote{
+    font-size:12.5px; color:var(--fuji); margin-bottom:12px; font-style:italic;
+  }
+  .relation-mon-block{display:flex; align-items:flex-end; gap:18px; flex-wrap:wrap;}
+  .relation-mon-block svg{flex:0 0 auto;}
+  .relation-labels{
+    display:flex; flex:1; min-width:220px;
+  }
+  .relation-labels span{
+    flex:1; text-align:center; font-size:12px; color:var(--ink);
+    writing-mode:vertical-rl; letter-spacing:.06em; height:78px;
+    display:flex; align-items:flex-start; justify-content:center;
+  }
+  .relation-group-legend{
+    margin-top:10px; font-size:11.5px; color:var(--ink-soft);
+  }
+  .relation-group-legend b{color:var(--kurenai); font-weight:600;}
+
+  .layout{
+    display:block;
+  }
+
+  /* ---- gallery ---- */
+  .gallery-panel{
+    background:linear-gradient(180deg, rgba(255,255,255,0.35), rgba(255,255,255,0.05));
+    border:1px solid var(--rule); border-radius:2px; padding:20px 18px;
+  }
+  .gallery-head{
+    display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;
+  }
+  .gallery-head h2{
+    font-family:'Shippori Mincho',serif; font-size:15px; margin:0; font-weight:600; color:var(--ink);
+    letter-spacing:.05em;
+  }
+  .gallery-head .count{font-size:11px; color:var(--ink-soft); font-family:'EB Garamond',serif;}
+
+  .endcaps{display:flex; gap:8px; margin-bottom:10px;}
+  .endcap{
+    flex:1; text-align:center; padding:8px 6px; border:1px solid var(--rule); cursor:pointer;
+    font-size:12px; color:var(--ink-soft); background:rgba(255,255,255,0.3);
+    transition:background .15s, color .15s, border-color .15s;
+  }
+  .endcap:hover{background:rgba(143,58,52,0.08);}
+  .endcap.active{border-color:var(--kurenai); color:var(--kurenai); background:rgba(143,58,52,0.09);}
+  .endcap .cn{display:block; font-family:'Shippori Mincho',serif; font-size:14px; margin-bottom:2px;}
+
+  .mon-grid{
+    display:grid; grid-template-columns:repeat(4, 1fr); gap:8px;
+    padding:4px 2px;
+  }
+  @media(min-width:640px){ .mon-grid{grid-template-columns:repeat(7,1fr);} }
+  @media(min-width:900px){ .mon-grid{grid-template-columns:repeat(10,1fr);} }
+  @media(min-width:1180px){ .mon-grid{grid-template-columns:repeat(13,1fr);} }
+  .mon-grid::-webkit-scrollbar{width:6px;}
+  .mon-grid::-webkit-scrollbar-thumb{background:var(--line); border-radius:3px;}
+
+  .mon-cell{
+    border:1px solid transparent; padding:6px 3px 5px; text-align:center; cursor:pointer;
+    border-radius:2px; transition:background .15s, border-color .15s, transform .1s;
+  }
+  .mon-cell:hover{background:rgba(181,130,42,0.12);}
+  .mon-cell.active{border-color:var(--kurenai); background:rgba(143,58,52,0.10);}
+  .mon-cell svg{display:block; margin:0 auto;}
+  .mon-cell .no{font-size:9px; color:var(--ink-soft); font-family:'EB Garamond',serif;}
+  .mon-cell .nm{font-size:10.5px; margin-top:1px; font-family:'Noto Serif JP',serif; line-height:1.15;}
+
+  /* ---- modal popup ---- */
+  .modal-backdrop{
+    position:fixed; inset:0; background:rgba(30,25,20,0.45); backdrop-filter:blur(2px);
+    display:none; align-items:center; justify-content:center; z-index:50; padding:20px;
+  }
+  .modal-backdrop.open{display:flex;}
+  .detail-panel{
+    background:
+      radial-gradient(ellipse at 90% 0%, rgba(102,82,119,0.07), transparent 50%),
+      linear-gradient(180deg, #FBF8EF, #F3EBD9);
+    border:1px solid var(--rule); box-shadow:0 18px 50px rgba(30,20,15,0.28);
+    padding:28px 32px 30px; position:relative; max-width:640px; width:100%;
+    max-height:88vh; overflow-y:auto;
+    animation:pop-in .18s ease-out;
+  }
+  @keyframes pop-in{
+    from{opacity:0; transform:translateY(10px) scale(.98);}
+    to{opacity:1; transform:translateY(0) scale(1);}
+  }
+  .modal-close{
+    position:absolute; top:16px; right:18px; width:30px; height:30px; border:1px solid var(--rule);
+    background:rgba(255,255,255,0.5); cursor:pointer; font-size:16px; line-height:1; color:var(--ink-soft);
+    display:flex; align-items:center; justify-content:center; transition:border-color .15s, color .15s;
+  }
+  .modal-close:hover{border-color:var(--kurenai); color:var(--kurenai);}
+  .detail-top{display:flex; gap:28px; flex-wrap:wrap; align-items:flex-start; margin-bottom:6px; padding-right:20px;}
+  .mon-display{
+    flex:0 0 auto; padding:10px 14px; border:1px solid var(--rule); background:rgba(255,255,255,0.35);
+  }
+  .mon-display .cap{text-align:center; font-size:10px; color:var(--ink-soft); margin-top:6px; font-family:'EB Garamond',serif; letter-spacing:.05em;}
+
+  .titles{flex:1; min-width:220px;}
+  .eyebrow{
+    font-family:'EB Garamond',serif; font-style:italic; font-size:12.5px; color:var(--fuji); letter-spacing:.04em; margin-bottom:2px;
+  }
+  .titles h2{
+    font-family:'Shippori Mincho',serif; font-size:clamp(26px,4vw,38px); margin:2px 0 4px; font-weight:700;
+    color:var(--ink);
+  }
+  .titles .romaji{font-family:'EB Garamond',serif; font-style:italic; color:var(--ink-soft); font-size:16px; margin-bottom:2px;}
+  .titles .en{font-size:12.5px; color:var(--ink-soft);}
+
+  .section-label{
+    font-family:'Shippori Mincho',serif; font-size:12.5px; color:var(--kurenai);
+    letter-spacing:.12em; margin:22px 0 8px; display:flex; align-items:center; gap:8px;
+  }
+  .section-label::after{content:""; flex:1; height:1px; background:var(--rule);}
+
+  .summary{font-size:15.5px; line-height:2; color:var(--ink);}
+
+  .rel-box{
+    font-size:14px; line-height:1.9; color:var(--ink-soft); background:rgba(102,82,119,0.06);
+    border-left:2px solid var(--fuji); padding:10px 14px;
+  }
+
+  .nav-row{
+    display:flex; justify-content:space-between; margin-top:26px; gap:10px; flex-wrap:wrap;
+  }
+  .nav-btn{
+    border:1px solid var(--rule); background:rgba(255,255,255,0.3); padding:8px 16px; cursor:pointer;
+    font-family:'Noto Serif JP',serif; font-size:13px; color:var(--ink); display:flex; align-items:center; gap:8px;
+    transition:border-color .15s, color .15s;
+  }
+  .nav-btn:hover{border-color:var(--kurenai); color:var(--kurenai);}
+  .nav-btn:disabled{opacity:.3; cursor:default;}
+  .nav-btn:disabled:hover{border-color:var(--rule); color:var(--ink);}
+
+  .kigen-note{
+    position:absolute; top:26px; right:30px; font-family:'EB Garamond',serif; font-style:italic;
+    font-size:11.5px; color:var(--ink-soft); text-align:right; line-height:1.5;
+  }
+
+  footer{
+    text-align:center; margin-top:34px; font-size:11px; color:var(--ink-soft);
+    font-family:'EB Garamond',serif; letter-spacing:.03em;
+  }
+
+  line, path{ vector-effect:non-scaling-stroke; }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="top">
+    <div class="title-block">
+      <h1>源氏香帖</h1>
+      <span class="sub">Genji-kō &amp; The Tale of Genji — 52 patterns, 54 chapters</span>
+    </div>
+    <p class="desc">香を聞き分ける組香「源氏香」の五十二図と、『源氏物語』全五十四帖のあらすじ・人物相関を対応させた図鑑です。左の図をクリックすると詳細が開きます。</p>
+    <button class="rel-toggle" id="relToggle">人間関係を源氏香になぞらえる ↗</button>
+  </header>
+
+  <div class="layout">
+    <div class="gallery-panel">
+      <div class="gallery-head">
+        <h2>源氏香之図 一覧</h2>
+        <span class="count" id="countLabel"></span>
+      </div>
+      <div class="endcaps">
+        <div class="endcap" id="cap1"><span class="cn">序</span>桐壺（香図なし）</div>
+        <div class="endcap" id="cap54"><span class="cn">結</span>夢浮橋（香図なし）</div>
+      </div>
+      <div class="mon-grid" id="monGrid"></div>
+    </div>
+  </div>
+
+  <footer>源氏香の図と巻名の対応は、雅香の伝統的な組合せ表に基づいています。／源氏物語 全五十四帖　·　図をクリックするとあらすじがポップアップします</footer>
+</div>
+
+<div class="modal-backdrop" id="modalBackdrop">
+  <div class="detail-panel" id="detail"></div>
+</div>
+
+<div class="modal-backdrop" id="relBackdrop">
+  <div class="detail-panel relation-panel" id="relationPanel"></div>
+</div>
+
+<script>
+/* ---------------------------------------------------------
+   DATA — 54 chapters. `groups` = null for ch.1 & ch.54 (no incense pattern).
+   groups: array of arrays (1-5), each inner array = incense positions judged identical.
+--------------------------------------------------------- */
+const CHAPTERS = [
+{n:1, kanji:"桐壺", romaji:"Kiritsubo", en:"The Paulownia Court", groups:null,
+ summary:"帝の寵愛を受けた桐壺更衣が光源氏を生むが、他の妃たちの嫉妬の中で病に倒れて世を去る。源氏は臣籍に降下し、亡き母に似た藤壺女御にひそかに心を寄せていく。",
+ rel:"桐壺帝―桐壺更衣（母、死去）／光源氏（子）／藤壺女御（継母、のちの恋人）"},
+{n:2, kanji:"帚木", romaji:"Hahakigi", en:"The Broom Tree", groups:[[1],[2],[3],[4],[5]],
+ summary:"雨の夜、光源氏は頭中将たちと理想の女性について語り合う「雨夜の品定め」に加わる。その後、源氏は人妻である空蝉のもとへ忍んでいく。",
+ rel:"光源氏／頭中将（親友・のちの義兄）／空蝉（人妻、受領の後妻）"},
+{n:3, kanji:"空蝉", romaji:"Utsusemi", en:"The Cicada Shell", groups:[[1],[2],[3],[4,5]],
+ summary:"源氏は再び空蝉に言い寄るが、空蝉は薄衣だけを残して逃れてしまう。源氏はその継娘・軒端荻と誤って契りを結んでしまう。",
+ rel:"空蝉（拒む）／軒端荻（継娘、身代わり）／伊予介（空蝉の夫）"},
+{n:4, kanji:"夕顔", romaji:"Yūgao", en:"Evening Faces", groups:[[1],[2],[3,4],[5]],
+ summary:"源氏は素性を隠した女性・夕顔と恋に落ちるが、荒れた廃院で物の怪に取り憑かれ夕顔は急死してしまう。夕顔は実は頭中将のかつての恋人であった。",
+ rel:"夕顔（死去）／頭中将（元恋人）／六条御息所（物の怪の疑い）／玉鬘（忘れ形見の娘）"},
+{n:5, kanji:"若紫", romaji:"Wakamurasaki", en:"Young Murasaki", groups:[[1],[2,3],[4,5]],
+ summary:"源氏は北山で藤壺によく似た少女・若紫（のちの紫の上）を見出し、自邸に引き取る。同じ頃、藤壺との密通により後の冷泉帝が誕生する。",
+ rel:"若紫＝紫の上（引き取られる）／藤壺女御／光源氏"},
+{n:6, kanji:"末摘花", romaji:"Suetsumuhana", en:"The Safflower", groups:[[1,2,3,4],[5]],
+ summary:"源氏は零落した親王家の姫君・末摘花と契りを結ぶが、その古風な暮らしぶりと赤い鼻に落胆する。それでも彼女への後見をやめない。",
+ rel:"末摘花（不遇の姫君）／光源氏（後見）"},
+{n:7, kanji:"紅葉賀", romaji:"Momiji no Ga", en:"The Autumn Excursion", groups:[[1],[2,3,5],[4]],
+ summary:"朱雀院行幸の試楽で源氏は青海波を舞い、人々を感嘆させる。藤壺は源氏との子（のちの冷泉帝）を出産し、二人の秘密はいっそう深まる。",
+ rel:"藤壺／冷泉帝（実子）／桐壺帝（表向きの父）"},
+{n:8, kanji:"花宴", romaji:"Hana no En", en:"The Festival of the Cherry Blossoms", groups:[[1],[2],[3,5],[4]],
+ summary:"花の宴の後、源氏は名も知らぬ女房・朧月夜と出会い契りを結ぶ。朧月夜は右大臣家の娘で、後に朱雀帝に仕える尚侍となる女性であった。",
+ rel:"朧月夜（右大臣家の娘）／光源氏／弘徽殿女御（朧月夜の姉、源氏の政敵）"},
+{n:9, kanji:"葵", romaji:"Aoi", en:"Lady Aoi", groups:[[1,2],[3],[4],[5]],
+ summary:"賀茂祭の車争いで六条御息所は正妻・葵の上に恥をかかされ、生霊となって葵の上を取り殺してしまう。葵の上は夕霧を出産した直後にこの世を去る。",
+ rel:"葵の上（正妻、死去）／六条御息所（生霊）／夕霧（遺児）／紫の上（新枕）"},
+{n:10, kanji:"賢木", romaji:"Sakaki", en:"The Green Branch", groups:[[1,2,3],[4,5]],
+ summary:"六条御息所は斎宮となった娘とともに伊勢へ下り、源氏と別れる。桐壺院が崩御すると源氏は藤壺に迫るが拒まれ、藤壺はついに出家する。",
+ rel:"六条御息所（伊勢下向）／藤壺（出家）／弘徽殿大后（源氏に敵対）"},
+{n:11, kanji:"花散里", romaji:"Hana Chiru Sato", en:"The Orange Blossoms", groups:[[1],[2,4],[3,5]],
+ summary:"源氏は昔なじみの女性・花散里を訪ね、華やかさはないが穏やかで誠実な旧交を温める。政治的に不遇な時期の源氏の心の拠り所が描かれる。",
+ rel:"花散里（誠実な間柄）／光源氏"},
+{n:12, kanji:"須磨", romaji:"Suma", en:"Suma", groups:[[1,3,4],[2,5]],
+ summary:"朧月夜との密会が露見し朝廷での立場を失った源氏は、都を離れ須磨で謹慎の日々を送る。都に残った紫の上らは源氏の無事をひたすら祈る。",
+ rel:"光源氏（都落ち）／朧月夜（露見の因）／紫の上（留守を守る）"},
+{n:13, kanji:"明石", romaji:"Akashi", en:"Akashi", groups:[[1],[2,3],[4],[5]],
+ summary:"須磨に嵐が続いた後、明石入道に迎えられた源氏は明石の地に移り、明石の君と結ばれて娘（後の明石の姫君）をもうける。やがて都から召還の宣旨が下る。",
+ rel:"明石の君（新たな恋人）／明石入道（その父）／明石の姫君（誕生）"},
+{n:14, kanji:"澪標", romaji:"Miotsukushi", en:"The Flood Gauge", groups:[[1],[2,4,5],[3]],
+ summary:"都に戻った源氏は権勢を回復し、実子・冷泉帝の即位によって准太上天皇に准じる栄華を得る。明石の君は住吉参詣で源氏一行と行き合うが、身分の差を思い姿を隠す。",
+ rel:"明石の君（身分の差に苦悩）／冷泉帝（即位）／六条御息所（死去、娘の後見を託す）"},
+{n:15, kanji:"蓬生", romaji:"Yomogiu", en:"The Wormwood Patch", groups:[[1,2,3],[4],[5]],
+ summary:"源氏の須磨下向中も彼をひたすら信じて待ち続けた末摘花のもとを、都に戻った源氏が再訪する。荒れ果てた邸に暮らす末摘花を、源氏は再び引き取る。",
+ rel:"末摘花（貞節を貫く）／光源氏（再会・救済）"},
+{n:16, kanji:"関屋", romaji:"Sekiya", en:"The Gatehouse", groups:[[1],[2,3,4],[5]],
+ summary:"かつて源氏と契った空蝉が、逢坂の関で偶然源氏の一行と再会する。空蝉はやがて夫の死後、俗世を離れて出家する。",
+ rel:"空蝉（再会後に出家）／光源氏"},
+{n:17, kanji:"絵合", romaji:"Eawase", en:"The Picture Contest", groups:[[1,3],[2,5],[4]],
+ summary:"源氏方が推す梅壺女御と弘徽殿方の女御とが絵を競う「絵合」が催され、源氏の須磨での絵日記が決め手となって梅壺方が勝利を収める。",
+ rel:"梅壺女御（後の秋好中宮）／冷泉帝／光源氏"},
+{n:18, kanji:"松風", romaji:"Matsukaze", en:"The Wind in the Pines", groups:[[1,2],[3,4],[5]],
+ summary:"源氏は新造した二条東院・大堰邸に明石の君と娘を迎え入れ、都近くに住まわせる。紫の上は明石の姫君を将来養女に迎えることを意識し始める。",
+ rel:"明石の君（上洛）／明石の姫君／紫の上（将来の養母）"},
+{n:19, kanji:"薄雲", romaji:"Usugumo", en:"A Rack of Cloud", groups:[[1],[2,3,4,5]],
+ summary:"明石の姫君は紫の上の養女として正式に引き取られる。実母・藤壺が病により世を去り、源氏は深く悲嘆する。冷泉帝は自らの出生の秘密を知ってしまう。",
+ rel:"明石の姫君（紫の上の養女に）／藤壺（死去）／冷泉帝（出生の秘密を知る）"},
+{n:20, kanji:"朝顔", romaji:"Asagao", en:"The Bluebell", groups:[[1,3,4],[2],[5]],
+ summary:"源氏は斎院を退いた朝顔の姫君に思いを寄せ求愛するが、はっきりと拒まれる。紫の上は源氏の絶えない女性関係に思い悩む。",
+ rel:"朝顔の姫君（求愛を拒む）／光源氏／紫の上（苦悩）"},
+{n:21, kanji:"少女", romaji:"Otome", en:"The Maiden", groups:[[1,3],[2],[4],[5]],
+ summary:"夕霧は父の方針で低い六位からの出仕を強いられ、学問に励む。源氏は広大な六条院の造営を進める一方、夕霧と幼馴染・雲居雁の仲は引き裂かれる。",
+ rel:"夕霧（六位からの出発）／雲居雁（想い人）／頭中将（雲居雁の父、仲を裂く）"},
+{n:22, kanji:"玉鬘", romaji:"Tamakazura", en:"The Jeweled Chaplet", groups:[[1,2],[3,4,5]],
+ summary:"夕顔の忘れ形見である玉鬘が筑紫から都へ上り、源氏に引き取られて六条院で暮らし始める。その美貌はたちまち評判となる。",
+ rel:"玉鬘（引き取られる）／光源氏（後見人）／夕顔（亡き実母）"},
+{n:23, kanji:"初音", romaji:"Hatsune", en:"The First Song of Spring", groups:[[1,3],[2,4],[5]],
+ summary:"新春、六条院に暮らす女君たちのもとを源氏が順に訪れて回る。四季の町に分かれた六条院の、栄華を極めた正月風景が描かれる。",
+ rel:"紫の上／明石の君／玉鬘／光源氏（各邸を訪問）"},
+{n:24, kanji:"胡蝶", romaji:"Kochō", en:"Butterflies", groups:[[1,4],[2,3,5]],
+ summary:"六条院で華やかな船楽が催され、六条院の栄華が極まる。玉鬘には多くの求婚者が現れる一方、後見人であるはずの源氏自身も禁じられた恋心を抱き始める。",
+ rel:"玉鬘（求婚者多数）／光源氏（禁じられた恋心）／蛍兵部卿宮（求婚者の一人）"},
+{n:25, kanji:"蛍", romaji:"Hotaru", en:"The Glowworm", groups:[[1,2,4],[3],[5]],
+ summary:"源氏は蛍の光でひととき玉鬘の姿を弟・蛍兵部卿宮に垣間見させ、その恋心を煽る。物語論が語られる巻としても知られる。",
+ rel:"玉鬘／蛍兵部卿宮（垣間見て恋慕）／光源氏"},
+{n:26, kanji:"常夏", romaji:"Tokonatsu", en:"Wild Carnations", groups:[[1],[2],[3,4,5]],
+ summary:"暑い夏の日、源氏と夕霧が親しく語らう傍らで、頭中将が新たに探し当てた娘・近江の君の粗野な言動が笑いの種になる。",
+ rel:"近江の君（頭中将の娘、不作法）／頭中将（実父）／玉鬘（対比される存在）"},
+{n:27, kanji:"篝火", romaji:"Kagaribi", en:"Fireflies", groups:[[1],[2,4],[3],[5]],
+ summary:"かがり火の灯る夜、源氏は玉鬘に琴を教えながらそっと想いを募らせる。夕霧もまた玉鬘の琴の音に耳を傾ける。",
+ rel:"玉鬘／光源氏（想いを募らせる）／夕霧（琴に聞き入る）"},
+{n:28, kanji:"野分", romaji:"Nowaki", en:"The Typhoon", groups:[[1,2],[3],[4,5]],
+ summary:"台風の見舞いに六条院を訪れた夕霧は、垣間見た継母・紫の上の美しさに強く心を動かされる。同時に源氏と玉鬘の親密さにも気づいてしまう。",
+ rel:"夕霧（紫の上を垣間見る）／紫の上／玉鬘と光源氏（親密さに気づく）"},
+{n:29, kanji:"行幸", romaji:"Miyuki", en:"The Royal Outing", groups:[[1,3],[2,4,5]],
+ summary:"冷泉帝の大原野行幸を機に、玉鬘は裳着の儀を行い、実父・内大臣（頭中将）にその存在をついに知らされる。",
+ rel:"玉鬘（裳着）／内大臣＝頭中将（実父との対面）／冷泉帝"},
+{n:30, kanji:"藤袴", romaji:"Fujibakama", en:"Purple Trousers", groups:[[1,4],[2],[3],[5]],
+ summary:"玉鬘への求婚者たちの動きがいっそう激しくなる中、夕霧もまた玉鬘に思いを寄せ始め、彼女の処遇が周囲の関心事となる。",
+ rel:"玉鬘（求婚者多数）／夕霧（新たな懸想）／鬚黒大将（後の夫）"},
+{n:31, kanji:"真木柱", romaji:"Makibashira", en:"The Cypress Pillar", groups:[[1,5],[2,4],[3]],
+ summary:"玉鬘はついに鬚黒大将と結ばれる。鬚黒の正妻（式部卿宮の娘）は心を病み、娘の真木柱を残して実家に引き取られていく。",
+ rel:"玉鬘（鬚黒と結婚）／鬚黒大将／真木柱（鬚黒と前妻の娘）"},
+{n:32, kanji:"梅枝", romaji:"Umegae", en:"A Branch of Plum", groups:[[1,2,3,5],[4]],
+ summary:"明石の姫君の裳着と東宮入内を控え、源氏は薫物合わせを催し、人々に秘伝の香を調合させて優劣を競わせる。姫君の入内準備が華やかに描かれる。",
+ rel:"明石の姫君（入内準備）／光源氏／蛍兵部卿宮（薫物の判者）"},
+{n:33, kanji:"藤裏葉", romaji:"Fuji no Uraba", en:"New Wisteria Leaves", groups:[[1],[2,5],[3,4]],
+ summary:"長年隔てられていた夕霧と雲居雁がついに結ばれ、正式な夫婦となる。明石の姫君は東宮に入内し、源氏は准太上天皇の位に上って栄華を極める。",
+ rel:"夕霧―雲居雁（結婚成立）／明石の姫君（入内）／光源氏（栄華の頂点）"},
+{n:34, kanji:"若菜上", romaji:"Wakana I", en:"Spring Shoots, Part 1", groups:[[1,2,5],[3,4]],
+ summary:"朱雀院は出家に際し、娘・女三の宮の将来を案じて源氏に降嫁させる。源氏の栄華に翳りが差し始め、紫の上は精神的に深く苦しむ。柏木は女三の宮の姿を垣間見て恋着してしまう。",
+ rel:"女三の宮（源氏の新たな正妻格）／紫の上（苦悩）／柏木（女三の宮に懸想）"},
+{n:35, kanji:"若菜下", romaji:"Wakana II", en:"Spring Shoots, Part 2", groups:[[1,3],[2],[4,5]],
+ summary:"柏木の女三の宮への執心はいよいよ募り、一方で紫の上は重い病に倒れる。源氏が紫の上の看病にかかりきりになる隙に、柏木は女三の宮と密通してしまう。",
+ rel:"紫の上（発病）／柏木―女三の宮（密通）"},
+{n:36, kanji:"柏木", romaji:"Kashiwagi", en:"Kashiwagi", groups:[[1,3,5],[2],[4]],
+ summary:"女三の宮は柏木との子（後の薫）を出産した後に出家する。密通を知った源氏の冷ややかな態度に苦しめられた柏木は、病を重くしてついに若くして世を去る。",
+ rel:"柏木（死去）／女三の宮（出家）／薫（誕生）／光源氏（複雑な苦悩）"},
+{n:37, kanji:"横笛", romaji:"Yokobue", en:"The Flute", groups:[[1,4,5],[2],[3]],
+ summary:"柏木の死を悼む人々の中、夕霧は柏木の未亡人・落葉の宮のもとを訪ね、柏木が遺愛した笛を託される。",
+ rel:"夕霧／落葉の宮（柏木未亡人）／柏木（形見の笛）"},
+{n:38, kanji:"鈴虫", romaji:"Suzumushi", en:"The Bell Cricket", groups:[[1,5],[2],[3,4]],
+ summary:"出家した女三の宮の持仏開眼供養が営まれる。源氏は秋の虫の音を愛でながら、彼女への複雑な思いを胸に抱き続ける。",
+ rel:"女三の宮（出家後の暮らし）／光源氏／秋好中宮"},
+{n:39, kanji:"夕霧", romaji:"Yūgiri", en:"Evening Mist", groups:[[1,4],[2],[3,5]],
+ summary:"夕霧は柏木の未亡人・落葉の宮に接近し、ついに関係を結んでしまう。正妻・雲居雁との間には深刻な不和が生じ、落葉の宮の母は心労のうちに世を去る。",
+ rel:"夕霧―落葉の宮（新たな関係）／雲居雁（正妻、不和）"},
+{n:40, kanji:"御法", romaji:"Minori", en:"The Law", groups:[[1,4],[2,5],[3]],
+ summary:"紫の上は自らの死期を悟り、盛大な法要を営んで周囲との別れを惜しむ。やがて紫の上は静かに息を引き取り、源氏は深い悲嘆に沈む。",
+ rel:"紫の上（死去）／光源氏（深い悲嘆）／明石の中宮（見送る）"},
+{n:41, kanji:"幻", romaji:"Maboroshi", en:"The Wizard", groups:[[1,5],[2],[3],[4]],
+ summary:"紫の上を失った源氏は一年にわたり喪に服し、移ろう四季の中で亡き紫の上をひたすら偲び続ける。やがて出家を決意し、この巻を最後に物語からその姿を消す。",
+ rel:"光源氏（出家を決意）／紫の上（追慕）"},
+{n:42, kanji:"匂宮", romaji:"Niou no Miya", en:"His Perfumed Highness", groups:[[1,2,4],[3,5]],
+ summary:"源氏没後の世が語られ始める。孫である匂宮と、女三の宮と柏木の子でありながら源氏の子として育てられる薫、二人の若者が新たな主人公として登場する。",
+ rel:"匂宮（源氏の孫）／薫（実は柏木の子）"},
+{n:43, kanji:"紅梅", romaji:"Kōbai", en:"The Rose Plum", groups:[[1],[2,5],[3],[4]],
+ summary:"柏木の弟にあたる紅梅大納言の家庭が描かれ、匂宮と紅梅家の姫君たちとの縁談模様が語られる。",
+ rel:"紅梅大納言（柏木の弟）／匂宮（縁談相手）"},
+{n:44, kanji:"竹河", romaji:"Takekawa", en:"Bamboo River", groups:[[1,5],[2,3,4]],
+ summary:"亡き鬚黒大将家の姫君（玉鬘の娘）をめぐり、冷泉院や今上帝の東宮らが求婚し、玉鬘は娘たちの縁組みに思い悩む。",
+ rel:"玉鬘（母として苦悩）／大君・中の君（娘たち）／冷泉院（求婚者）"},
+{n:45, kanji:"橋姫", romaji:"Hashihime", en:"The Lady at the Bridge", groups:[[1,3,4,5],[2]],
+ summary:"宇治に隠棲する八の宮と、その娘たち・大君と中の君の静かな暮らしが描かれる。薫は姉妹の存在を知り、宇治へ通ううちに大君に心惹かれていく。",
+ rel:"薫（宇治通い）／大君・中の君／八の宮（二人の父）"},
+{n:46, kanji:"椎本", romaji:"Shiigamoto", en:"Beneath the Oak", groups:[[1,4],[2,3],[5]],
+ summary:"八の宮が病を得て世を去り、大君・中の君姉妹は宇治で寄る辺ない暮らしを送ることになる。匂宮は中の君に心を寄せ始める。",
+ rel:"八の宮（死去）／大君・中の君（後見を失う）／匂宮（中の君に接近）"},
+{n:47, kanji:"総角", romaji:"Agemaki", en:"Trefoil Knots", groups:[[1,4,5],[2,3]],
+ summary:"薫は大君に求愛を続けるが、大君はかたくなに結婚を拒み、代わりに妹・中の君を匂宮に託そうとする。心労を重ねた大君は、ついに病のうちに世を去ってしまう。",
+ rel:"薫―大君（求愛と拒絶、死別）／中の君―匂宮（縁組み）"},
+{n:48, kanji:"早蕨", romaji:"Sawarabi", en:"Bracken Shoots", groups:[[1,2],[3,5],[4]],
+ summary:"姉・大君を失った中の君は、薫の計らいによって匂宮のもとに引き取られ、京へと移り住む。薫は今なお大君への未練を断ち切れずにいる。",
+ rel:"中の君（上洛、匂宮のもとへ）／薫（大君への未練）"},
+{n:49, kanji:"宿木", romaji:"Yadorigi", en:"The Ivy", groups:[[1,2,4,5],[3]],
+ summary:"匂宮は帝の意向により夕霧の娘・六の君と結婚することになり、中の君は深く苦悩する。薫は大君の面影を宿す異母妹・浮舟の存在を知る。",
+ rel:"匂宮―六の君（結婚）／中の君（苦悩）／浮舟（新登場、薫が知る）"},
+{n:50, kanji:"東屋", romaji:"Azumaya", en:"The Eastern Cottage", groups:[[1,2,5],[3],[4]],
+ summary:"薫は宇治に浮舟を迎え入れ、亡き大君の身代わりのように扱う。しかし浮舟自身の心はしだいに揺れ動き始める。",
+ rel:"浮舟（宇治へ）／薫（大君の身代わりとして扱う）／中の君（浮舟の異母姉）"},
+{n:51, kanji:"浮舟", romaji:"Ukifune", en:"A Boat upon the Waters", groups:[[1,5],[2,3],[4]],
+ summary:"匂宮もまた浮舟に接近して関係を持ってしまい、浮舟は薫と匂宮という二人の男性の間で板挟みとなって深く思い悩む。",
+ rel:"浮舟（板挟み）／薫・匂宮（三角関係）"},
+{n:52, kanji:"蜻蛉", romaji:"Kagerō", en:"The Drake Fly", groups:[[1,3,5],[2,4]],
+ summary:"進退窮まった浮舟は宇治川への入水を図り、行方が分からなくなる。薫と匂宮はそれぞれの立場で浮舟の死を思い、深く悲しむ。",
+ rel:"浮舟（失踪）／薫・匂宮（それぞれの悲嘆）"},
+{n:53, kanji:"手習", romaji:"Tenarai", en:"Writing Practice", groups:[[1,2,3,4,5]],
+ summary:"入水を図った浮舟は、横川の僧都に助けられて意識を取り戻す。俗世への未練を断ち切るように、浮舟はやがて出家して尼となる。",
+ rel:"浮舟（出家）／横川僧都（救う）／小野の尼君（迎え入れる）"},
+{n:54, kanji:"夢浮橋", romaji:"Yume no Ukihashi", en:"The Floating Bridge of Dreams", groups:null,
+ summary:"浮舟が生きていることを知った薫は使者を送るが、浮舟は俗世との関わりを絶とうと面会をかたくなに拒む。薫は割り切れない思いを抱いたまま、物語は静かに幕を閉じる。",
+ rel:"薫（未練）／浮舟（面会を拒む）"}
+];
+
+/* manual layout overrides for 4 historically special cases (see notes) */
+const LEVEL_OVERRIDE = {
+  12: [{m:[2,5],lvl:0},{m:[1,3,4],lvl:1}],                 // 須磨
+  23: [{m:[2,4],lvl:0},{m:[1,3],lvl:1}],                    // 初音
+  39: [{m:[3,5],lvl:0},{m:[1,4],lvl:1},{m:[2],lvl:2,short:true}], // 夕霧 (singleton shortened)
+  42: [{m:[3,5],lvl:0},{m:[1,2,4],lvl:1}]                   // 匂宮
+};
+
+/* ---------------------------------------------------------
+   SVG rendering of a Genji-mon pattern from a `groups` array
+--------------------------------------------------------- */
+function buildMon(groups, size){
+  size = size || 64;
+  const W = 100, topY = 14, baseY = 92;
+  const xs = [18,34,50,66,82]; // positions 1..5, left to right
+  const levelGap = 13;
+
+  let assigned = []; // {members, level, short}
+  const chNum = groups.__chnum; // not used; overrides passed separately
+
+  return {xs, topY, baseY, levelGap, groups};
+}
+
+function renderMonSVG(groups, chapterNo, size){
+  size = size || 64;
+  const W=100,H=104, topY=13, baseY=90;
+  const xs=[18,34,50,66,82];
+  const levelGap=12;
+
+  if(!groups){
+    return `<svg width="${size}" height="${size*H/W}" viewBox="0 0 ${W} ${H}">
+      <line x1="30" y1="52" x2="70" y2="52" stroke="var(--line)" stroke-width="2" stroke-dasharray="4 5"/>
+    </svg>`;
+  }
+
+  const multi = groups.filter(g=>g.length>1).map(g=>({m:g, min:Math.min(...g), max:Math.max(...g)}));
+  const singles = groups.filter(g=>g.length===1).map(g=>g[0]);
+
+  let levels = {};
+  let shortSet = new Set();
+
+  if(LEVEL_OVERRIDE[chapterNo]){
+    LEVEL_OVERRIDE[chapterNo].forEach(o=>{
+      levels[o.m.join(',')] = o.lvl;
+      if(o.short) shortSet.add(o.m.join(','));
+    });
+  } else {
+    const sorted = multi.slice().sort((a,b)=> a.min-b.min || (b.max-b.min)-(a.max-a.min));
+    let levelEnds = [];
+    sorted.forEach(g=>{
+      let assignedLevel = -1;
+      for(let L=0; L<levelEnds.length; L++){
+        if(levelEnds[L] < g.min){ assignedLevel = L; break; }
+      }
+      if(assignedLevel===-1){ assignedLevel = levelEnds.length; levelEnds.push(g.max); }
+      else { levelEnds[assignedLevel] = g.max; }
+      levels[g.m.join(',')] = assignedLevel;
+    });
+  }
+
+  let lines = [];
+  let bars = [];
+
+  multi.forEach(g=>{
+    const key = g.m.join(',');
+    const lvl = levels[key] || 0;
+    const y = topY + lvl*levelGap;
+    const x1 = xs[g.min-1], x2 = xs[g.max-1];
+    bars.push(`<line x1="${x1}" y1="${y}" x2="${x2}" y2="${y}" stroke="var(--kurenai)" stroke-width="2.2" stroke-linecap="round"/>`);
+    g.m.forEach(pos=>{
+      lines.push(`<line x1="${xs[pos-1]}" y1="${y}" x2="${xs[pos-1]}" y2="${baseY}" stroke="var(--ink)" stroke-width="2.2" stroke-linecap="round"/>`);
+    });
+  });
+
+  // NEW: compute per-position "covering level" so singles that fall
+  // under another group's bar are visibly shortened (not full height).
+  function coveringLevel(pos){
+    let deepest = -1;
+    multi.forEach(g=>{
+      const key = g.m.join(',');
+      const lvl = levels[key] || 0;
+      if(pos >= g.min && pos <= g.max && g.m.indexOf(pos)===-1){
+        if(lvl > deepest) deepest = lvl;
+      }
+    });
+    return deepest; // -1 if not covered by any foreign bar
+  }
+
+  singles.forEach(pos=>{
+    let topLine = topY;
+    if(LEVEL_OVERRIDE[chapterNo]){
+      const found = LEVEL_OVERRIDE[chapterNo].find(o=>o.short && o.m.length===1 && o.m[0]===pos);
+      if(found) topLine = topY + found.lvl*levelGap;
+    } else {
+      const cl = coveringLevel(pos);
+      if(cl >= 0) topLine = topY + (cl+1)*levelGap;
+    }
+    lines.push(`<line x1="${xs[pos-1]}" y1="${topLine}" x2="${xs[pos-1]}" y2="${baseY}" stroke="var(--ink)" stroke-width="2.2" stroke-linecap="round"/>`);
+  });
+
+  return `<svg width="${size}" height="${size*H/W}" viewBox="0 0 ${W} ${H}" xmlns="http://www.w3.org/2000/svg">
+    ${bars.join('')}
+    ${lines.join('')}
+  </svg>`;
+}
+
+/* ---------------------------------------------------------
+   UI
+--------------------------------------------------------- */
+const monGrid = document.getElementById('monGrid');
+const detail = document.getElementById('detail');
+const modalBackdrop = document.getElementById('modalBackdrop');
+const countLabel = document.getElementById('countLabel');
+let currentIndex = 1; // index into CHAPTERS array (start at 帚木, index 1)
+
+function openModal(){ modalBackdrop.classList.add('open'); }
+function closeModal(){ modalBackdrop.classList.remove('open'); }
+modalBackdrop.addEventListener('click', (e)=>{ if(e.target===modalBackdrop) closeModal(); });
+document.addEventListener('keydown', (e)=>{
+  if(!modalBackdrop.classList.contains('open')) return;
+  if(e.key==='Escape') closeModal();
+  if(e.key==='ArrowRight' && currentIndex<CHAPTERS.length-1){ currentIndex++; render(); }
+  if(e.key==='ArrowLeft' && currentIndex>0){ currentIndex--; render(); }
+});
+
+function buildGrid(){
+  const withMon = CHAPTERS.filter(c=>c.groups);
+  countLabel.textContent = withMon.length + ' patterns';
+  monGrid.innerHTML = '';
+  withMon.forEach(c=>{
+    const cell = document.createElement('div');
+    cell.className = 'mon-cell';
+    cell.dataset.n = c.n;
+    cell.innerHTML = renderMonSVG(c.groups, c.n, 40) +
+      `<div class="no">${String(c.n).padStart(2,'0')}</div><div class="nm">${c.kanji}</div>`;
+    cell.addEventListener('click', ()=> selectChapter(c.n));
+    monGrid.appendChild(cell);
+  });
+}
+
+function selectChapter(n){
+  currentIndex = CHAPTERS.findIndex(c=>c.n===n);
+  render();
+  openModal();
+}
+
+function render(){
+  const c = CHAPTERS[currentIndex];
+  // highlight grid + endcaps
+  document.querySelectorAll('.mon-cell').forEach(el=>{
+    el.classList.toggle('active', Number(el.dataset.n)===c.n);
+  });
+  document.getElementById('cap1').classList.toggle('active', c.n===1);
+  document.getElementById('cap54').classList.toggle('active', c.n===54);
+
+  const isEnd = !c.groups;
+  detail.innerHTML = `
+    <button class="modal-close" id="closeBtn" aria-label="閉じる">×</button>
+    <div class="detail-top">
+      <div class="mon-display">
+        ${renderMonSVG(c.groups, c.n, 96)}
+        <div class="cap">${isEnd ? '香図なし' : '源氏香之図'}</div>
+      </div>
+      <div class="titles">
+        <div class="eyebrow">第${c.n}帖${isEnd ? '　·　series bookend' : ''}</div>
+        <h2>${c.kanji}</h2>
+        <div class="romaji">${c.romaji}</div>
+        <div class="en">${c.en}</div>
+      </div>
+    </div>
+
+    <div class="section-label">あらすじ</div>
+    <div class="summary">${c.summary}</div>
+
+    <div class="section-label">主な人間関係</div>
+    <div class="rel-box">${c.rel}</div>
+
+    <div class="nav-row">
+      <button class="nav-btn" id="prevBtn" ${currentIndex===0?'disabled':''}>← 前の帖</button>
+      <button class="nav-btn" id="nextBtn" ${currentIndex===CHAPTERS.length-1?'disabled':''}>次の帖 →</button>
+    </div>
+  `;
+  const prevBtn = document.getElementById('prevBtn');
+  const nextBtn = document.getElementById('nextBtn');
+  const closeBtn = document.getElementById('closeBtn');
+  if(prevBtn) prevBtn.addEventListener('click', ()=>{ if(currentIndex>0){currentIndex--; render();} });
+  if(nextBtn) nextBtn.addEventListener('click', ()=>{ if(currentIndex<CHAPTERS.length-1){currentIndex++; render();} });
+  if(closeBtn) closeBtn.addEventListener('click', closeModal);
+}
+
+document.getElementById('cap1').addEventListener('click', ()=> selectChapter(1));
+document.getElementById('cap54').addEventListener('click', ()=> selectChapter(54));
+
+/* ---------------------------------------------------------
+   人間関係を源氏香になぞらえる ―― RELATION MONS
+   同じ香＝同じ結び目にある者たち、と見立てて人物を五本線に置く。
+--------------------------------------------------------- */
+const RELATIONS = [
+  {
+    title:"光源氏をめぐる女君たち",
+    note:"「源氏の子を宿した」とされる女は同じ結び目に――紫の上と六条御息所だけがそれぞれ一人、離れた線に立つ",
+    members:["藤壺","紫の上","六条御息所","明石の君","女三の宮"],
+    groups:[[1,4,5],[2],[3]],
+    legend:"結び目＝藤壺・明石の君・女三の宮（source氏の子を生した女君）／単独＝紫の上（子なし）・六条御息所（子は源氏との間にはない）"
+  },
+  {
+    title:"薫の出生をめぐる血のつながり",
+    note:"戸籍上の親子と、血のつながった親子は、同じ図の中でも別々の結び目に立つ",
+    members:["光源氏","女三の宮","柏木","薫","夕霧"],
+    groups:[[1,2],[3,4],[5]],
+    legend:"結び目①＝光源氏・女三の宮（戸籍上の夫婦・表向きの親子）／結び目②＝柏木・薫（実の血のつながり）／単独＝夕霧（source氏の実子、別系統）"
+  },
+  {
+    title:"宇治十帖・浮舟をめぐる糸",
+    note:"一人の女をめぐって結ばれた三者と、結ばれずに終わった姉、直接には関わらなかった妹",
+    members:["薫","匂宮","大君","中の君","浮舟"],
+    groups:[[1,2,5],[3],[4]],
+    legend:"結び目＝薫・匂宮・浮舟（三角関係の当事者）／単独＝大君（誰とも結ばれず世を去る）・中の君（匂宮の正妻、浮舟の件には関わらず）"
+  },
+  {
+    title:"六条院に集う女君たちの立場",
+    note:"妻として結ばれた縁と、恋愛を伴わず後見役として結ばれた縁は、同じ香りにならない",
+    members:["紫の上","明石の君","花散里","玉鬘","秋好中宮"],
+    groups:[[1,2],[3],[4,5]],
+    legend:"結び目①＝紫の上・明石の君（妻として遇される）／単独＝花散里（友のような間柄の妻）／結び目②＝玉鬘・秋好中宮（恋愛関係を伴わず養女的に後見された立場）"
+  }
+];
+
+function renderRelationCard(rel, idx){
+  const xs=[18,34,50,66,82]; // matches renderMonSVG's internal spacing (out of 100)
+  const svg = renderMonSVG(rel.groups, -100-idx, 150); // negative id keeps clear of chapter overrides
+  const labels = rel.members.map(name=>`<span>${name}</span>`).join('');
+  return `
+    <div class="relation-card">
+      <h3>其の${idx+1}　${rel.title}</h3>
+      <div class="rnote">${rel.note}</div>
+      <div class="relation-mon-block">
+        ${svg}
+        <div class="relation-labels">${labels}</div>
+      </div>
+      <div class="relation-group-legend">${rel.legend}</div>
+    </div>`;
+}
+
+function renderRelationsPanel(){
+  const panel = document.getElementById('relationPanel');
+  panel.innerHTML = `
+    <button class="modal-close" id="relCloseBtn" aria-label="閉じる">×</button>
+    <div class="eyebrow">Genji-kō as a metaphor</div>
+    <h2 style="font-family:'Shippori Mincho',serif; font-size:24px; margin:2px 0 12px;">人間関係を源氏香になぞらえて</h2>
+    <div class="relation-intro">源氏香では、五つの香を聞き比べ、同じ香りと感じたものだけを線でつなぐ。同じ結び目に立つ者は「同じ香り」を分かち合う者――そう見立てて、物語の人間関係を五本の線に置き換えてみる。</div>
+    ${RELATIONS.map((r,i)=>renderRelationCard(r,i)).join('')}
+  `;
+  const relClose = document.getElementById('relCloseBtn');
+  if(relClose) relClose.addEventListener('click', ()=> relBackdrop.classList.remove('open'));
+}
+
+const relBackdrop = document.getElementById('relBackdrop');
+document.getElementById('relToggle').addEventListener('click', ()=>{
+  renderRelationsPanel();
+  relBackdrop.classList.add('open');
+});
+relBackdrop.addEventListener('click', (e)=>{ if(e.target===relBackdrop) relBackdrop.classList.remove('open'); });
+document.addEventListener('keydown', (e)=>{
+  if(e.key==='Escape' && relBackdrop.classList.contains('open')) relBackdrop.classList.remove('open');
+});
+
+buildGrid();
+render();
+</script>
+</body>
+</html>
